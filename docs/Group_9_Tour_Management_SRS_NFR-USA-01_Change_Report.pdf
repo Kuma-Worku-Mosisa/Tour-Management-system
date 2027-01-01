@@ -1,0 +1,121 @@
+%PDF-1.4
+%‚„œ”
+2 0 obj
+<< /Type /Catalog /Pages 3 0 R >>
+endobj
+3 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 4894 >>
+stream
+BT
+/F2 11 Tf 1 0 0 1 48 790 Tm (GROUP 9 TOUR MANAGEMENT SRS) Tj
+/F2 11 Tf 1 0 0 1 48 777 Tm (NFR-USA-01 APPROVAL AND CHANGE REPORT) Tj
+/F1 9.5 Tf 1 0 0 1 48 764 Tm () Tj
+/F1 9.5 Tf 1 0 0 1 48 752 Tm (STATUS: Approved amendment, based on the user's written confirmation that the Instructor approved) Tj
+/F1 9.5 Tf 1 0 0 1 48 740 Tm (the NFR-USA-01 interpretation. This does not claim that the frontend requirement has been) Tj
+/F1 9.5 Tf 1 0 0 1 48 728 Tm (implemented or verified.) Tj
+/F1 9.5 Tf 1 0 0 1 48 716 Tm () Tj
+/F2 11 Tf 1 0 0 1 48 704 Tm (APPROVAL RECORD) Tj
+/F1 9.5 Tf 1 0 0 1 48 691 Tm (Approval authority: Instructor.) Tj
+/F1 9.5 Tf 1 0 0 1 48 679 Tm (Approval status: Approved per user confirmation received 2026-12-19.) Tj
+/F1 9.5 Tf 1 0 0 1 48 667 Tm (Actual approval date: Not supplied; confirm and record.) Tj
+/F1 9.5 Tf 1 0 0 1 48 655 Tm (Separate approval evidence/reference: Not supplied; confirm and record if available. The basis) Tj
+/F1 9.5 Tf 1 0 0 1 48 643 Tm (available for this update is the user's written confirmation in the current task.) Tj
+/F1 9.5 Tf 1 0 0 1 48 631 Tm () Tj
+/F2 11 Tf 1 0 0 1 48 619 Tm (1. DOCUMENTS INSPECTED) Tj
+/F1 9.5 Tf 1 0 0 1 48 606 Tm (- Original: Group_9_Tour_Management_Revised_SRS_v1.5_Fixed_Contents_and_Lists.pdf \(44 pages;) Tj
+/F1 9.5 Tf 1 0 0 1 48 594 Tm (cover/revision history identify Version 1.1\).) Tj
+/F1 9.5 Tf 1 0 0 1 48 582 Tm (- Earlier NFR-USA-01 amendment PDF and its change report, both marked proposed/for review.) Tj
+/F1 9.5 Tf 1 0 0 1 48 570 Tm (- The user confirmation in the current task stating the Instructor approved the interpretation. No) Tj
+/F1 9.5 Tf 1 0 0 1 48 558 Tm (separate instructor approval artifact was supplied.) Tj
+/F1 9.5 Tf 1 0 0 1 48 546 Tm () Tj
+/F2 11 Tf 1 0 0 1 48 534 Tm (2. APPROVED SOURCE-OF-TRUTH DECLARATION) Tj
+/F1 9.5 Tf 1 0 0 1 48 521 Tm (The original approved SRS remains authoritative for all requirements not changed by this approved) Tj
+/F1 9.5 Tf 1 0 0 1 48 509 Tm (amendment. The approved NFR-USA-01 amendment supersedes only the specific passages identified in the) Tj
+/F1 9.5 Tf 1 0 0 1 48 497 Tm (amendment. All other requirements, identifiers, permissions, API contracts, and technical) Tj
+/F1 9.5 Tf 1 0 0 1 48 485 Tm (constraints remain unchanged.) Tj
+/F1 9.5 Tf 1 0 0 1 48 473 Tm () Tj
+/F1 9.5 Tf 1 0 0 1 48 461 Tm (The approved amendment is appended after the original SRS and supersedes only its explicitly) Tj
+/F1 9.5 Tf 1 0 0 1 48 449 Tm (identified NFR-USA-01 and related use-case/traceability passages. The earlier file) Tj
+/F1 9.5 Tf 1 0 0 1 48 437 Tm (`Group_9_Tour_Management_SRS_Proposed_NFR-USA-01_Clarification.pdf` is superseded and is not the) Tj
+/F1 9.5 Tf 1 0 0 1 48 425 Tm (current approved amendment. All unrelated approved requirements remain unchanged.) Tj
+/F1 9.5 Tf 1 0 0 1 48 413 Tm () Tj
+/F2 11 Tf 1 0 0 1 48 401 Tm (3. AFFECTED SECTIONS) Tj
+/F1 9.5 Tf 1 0 0 1 48 388 Tm (- Section 3.6.4: replace the old undefined five-step sentence with the approved user-action wording,) Tj
+/F1 9.5 Tf 1 0 0 1 48 376 Tm (authenticated tourist-facing Home start point, outcome end point, exclusions, normal-success scope,) Tj
+/F1 9.5 Tf 1 0 0 1 48 364 Tm (and failure-feedback obligation.) Tj
+/F1 9.5 Tf 1 0 0 1 48 352 Tm (- Section 3.3 Table 3 and Appendix C UC-07: retain the authenticated role boundary for protected) Tj
+/F1 9.5 Tf 1 0 0 1 48 340 Tm (plan/schedule requests.) Tj
+/F1 9.5 Tf 1 0 0 1 48 328 Tm (- Appendix C UC-02 and UC-03: distinguish registration from login; registration does not establish a) Tj
+/F1 9.5 Tf 1 0 0 1 48 316 Tm (session or return a token under the inspected API behavior.) Tj
+/F1 9.5 Tf 1 0 0 1 48 304 Tm (- Appendix C UC-10: trace the measured four-action reference journey without changing booking rules) Tj
+/F1 9.5 Tf 1 0 0 1 48 292 Tm (or API contracts.) Tj
+/F1 9.5 Tf 1 0 0 1 48 280 Tm (- Appendix C.1 and Appendix F: trace and test USA-01A to USA-01D.) Tj
+/F1 9.5 Tf 1 0 0 1 48 268 Tm () Tj
+/F2 11 Tf 1 0 0 1 48 256 Tm (4. APPROVED INTERPRETATION AND TESTS) Tj
+/F1 9.5 Tf 1 0 0 1 48 243 Tm (The five-action limit applies to a normal successful Group 9 schedule booking, measured from the) Tj
+/F1 9.5 Tf 1 0 0 1 48 231 Tm (authenticated tourist-facing Home page until the booking outcome is displayed. Registration and) Tj
+/F1 9.5 Tf 1 0 0 1 48 219 Tm (login are separate account-access activities and excluded. Four reference actions are search, tour) Tj
+/F1 9.5 Tf 1 0 0 1 48 207 Tm (selection, schedule selection, and booking-details submission. Any additional required deliberate) Tj
+/F1 9.5 Tf 1 0 0 1 48 195 Tm (interaction counts. USA-01A, USA-01B, and USA-01C verify successful booking journeys; USA-01D) Tj
+/F1 9.5 Tf 1 0 0 1 48 183 Tm (verifies understandable feedback when booking cannot be completed and is not subject to the) Tj
+/F1 8 Tf 1 0 0 1 48 28 Tm (NFR-USA-01 approval report | page 1 of 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1763 >>
+stream
+BT
+/F1 9.5 Tf 1 0 0 1 48 790 Tm (five-action limit.) Tj
+/F1 9.5 Tf 1 0 0 1 48 778 Tm () Tj
+/F2 11 Tf 1 0 0 1 48 766 Tm (5. VERSIONING AND EVIDENCE) Tj
+/F1 9.5 Tf 1 0 0 1 48 753 Tm (The original PDF filename references v1.5, while its cover and revision history identify Version) Tj
+/F2 11 Tf 1 0 0 1 48 741 Tm (1.1. The discrepancy remains visible and unresolved. No sequential SRS version number is assigned by) Tj
+/F1 9.5 Tf 1 0 0 1 48 728 Tm (this update. The approval date and separate evidence reference remain to be confirmed; the user) Tj
+/F1 9.5 Tf 1 0 0 1 48 716 Tm (confirmation date is not represented as the actual instructor approval date.) Tj
+/F1 9.5 Tf 1 0 0 1 48 704 Tm () Tj
+/F2 11 Tf 1 0 0 1 48 692 Tm (6. PHASE 1 AND SCOPE) Tj
+/F1 9.5 Tf 1 0 0 1 48 679 Tm (Phase 1 frontend foundation was reported complete: 10 Node tests passed; HTML and asset-reference) Tj
+/F1 9.5 Tf 1 0 0 1 48 667 Tm (checks passed; 360px and desktop browser checks showed no horizontal overflow; no API request was) Tj
+/F1 9.5 Tf 1 0 0 1 48 655 Tm (made. This documentation correction did not change Phase 1 source files. Phase 2 has not started. No) Tj
+/F1 9.5 Tf 1 0 0 1 48 643 Tm (backend PHP, routes/contracts, configuration, database, seed/test data, dependencies, or application) Tj
+/F1 9.5 Tf 1 0 0 1 48 631 Tm (source were changed. The workspace is not a Git repository, so Git status could not be inspected.) Tj
+/F1 9.5 Tf 1 0 0 1 48 619 Tm () Tj
+/F1 9.5 Tf 1 0 0 1 48 607 Tm (NFR-USA-01 implementation and acceptance evidence remain outstanding. Instructor approval of the) Tj
+/F1 9.5 Tf 1 0 0 1 48 595 Tm (interpretation is not evidence that the interface passes USA-01A to USA-01D.) Tj
+/F1 8 Tf 1 0 0 1 48 28 Tm (NFR-USA-01 approval report | page 2 of 2) Tj
+ET
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000000408 00000 n 
+0000005354 00000 n 
+0000005490 00000 n 
+trailer
+<< /Size 10 /Root 2 0 R >>
+startxref
+7305
+%%EOF

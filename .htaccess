@@ -1,0 +1,4 @@
+RewriteEngine On
+RewriteRule ^backend/public(?:/|$) - [L]
+RewriteRule ^frontend(?:/(?:index\.html|assets/|js/|tests/)|/?$) - [L]
+RewriteRule ^ - [F,L]

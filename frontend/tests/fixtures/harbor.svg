@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Harbor test image">
+  <rect width="640" height="360" fill="#dcebe6"/>
+  <path d="M0 250 140 170l110 55 130-120 260 145v110H0z" fill="#7ea99b"/>
+  <path d="M0 285h640v75H0z" fill="#457c72"/>
+</svg>

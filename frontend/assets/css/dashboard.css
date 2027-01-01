@@ -1,0 +1,316 @@
+.dashboard-app .site-header,
+.dashboard-app .site-footer {
+  display: none;
+}
+
+.dashboard-app #main-content.page-shell {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dashboard-app #api-configuration-status,
+.dashboard-app #session-status {
+  width: min(100% - 2rem, var(--content-max));
+  margin-inline: auto;
+}
+
+.dashboard-shell {
+  display: grid;
+  width: 100%;
+  min-height: 100vh;
+  grid-template-columns: 17rem minmax(0, 1fr);
+  align-items: stretch;
+  background: var(--color-canvas);
+}
+
+.dashboard-sidebar {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  display: flex;
+  min-width: 0;
+  height: 100vh;
+  flex-direction: column;
+  gap: var(--space-5);
+  overflow: auto;
+  padding: var(--space-5) var(--space-4);
+  border-right: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.dashboard-brand {
+  display: flex;
+  min-width: 0;
+  min-height: 3rem;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.dashboard-brand__mark {
+  display: grid;
+  width: 2.5rem;
+  flex: 0 0 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-strong);
+  color: var(--color-surface);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+.dashboard-brand__name {
+  overflow-wrap: anywhere;
+}
+
+.dashboard-sidebar__identity {
+  min-width: 0;
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dashboard-sidebar__name,
+.dashboard-sidebar__role {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-sidebar__name {
+  font-weight: 750;
+}
+
+.dashboard-sidebar__role {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.dashboard-sidebar__nav ul,
+.dashboard-sidebar__footer {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-sidebar__nav {
+  min-width: 0;
+}
+
+.dashboard-sidebar__link {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.85rem;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.dashboard-sidebar__link:hover {
+  background: var(--color-neutral-soft);
+}
+
+.dashboard-sidebar__link[aria-current="page"] {
+  background: var(--color-primary-soft);
+  box-shadow: inset 0.2rem 0 0 var(--color-primary);
+  color: var(--color-primary-strong);
+  font-weight: 750;
+}
+
+.dashboard-sidebar__link[aria-current="page"] .dashboard-icon {
+  stroke-width: 2.25;
+}
+
+.dashboard-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 1.25rem;
+}
+
+.dashboard-sidebar__link > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-sidebar__footer {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.dashboard-sidebar__logout {
+  color: var(--color-muted);
+}
+
+.dashboard-sidebar__logout:hover {
+  background: var(--color-error-soft);
+  color: var(--color-error);
+}
+
+.dashboard-main {
+  display: flex;
+  min-width: 0;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.dashboard-topbar {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  min-width: 0;
+  min-height: 4.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-3) clamp(1rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.dashboard-topbar__brand {
+  margin: 0 auto 0 0;
+  color: var(--color-muted);
+  font-weight: 650;
+}
+
+.dashboard-topbar__identity {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-3);
+}
+
+.dashboard-topbar__name {
+  max-width: 20rem;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.dashboard-topbar__role {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.dashboard-page-content {
+  width: min(100%, var(--content-max));
+  min-width: 0;
+  flex: 1;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.dashboard-drawer-toggle,
+.dashboard-drawer-backdrop {
+  display: none;
+}
+
+.dashboard-drawer-toggle {
+  min-height: 2.75rem;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dashboard-drawer-toggle:hover {
+  background: var(--color-primary-soft);
+}
+
+@media (max-width: 56rem) {
+  .dashboard-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dashboard-sidebar {
+    position: fixed;
+    z-index: 50;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: min(18rem, calc(100vw - 3rem));
+    height: 100vh;
+    transform: translateX(-105%);
+    transition: transform 180ms ease;
+    box-shadow: var(--shadow-hover);
+  }
+
+  .dashboard-sidebar.is-open {
+    transform: translateX(0);
+  }
+
+  .dashboard-drawer-toggle {
+    display: inline-flex;
+  }
+
+  .dashboard-drawer-backdrop:not([hidden]) {
+    position: fixed;
+    z-index: 49;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgb(23 53 47 / 50%);
+  }
+
+  .dashboard-topbar {
+    min-height: 4rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .dashboard-topbar {
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    padding-inline: 1rem;
+  }
+
+  .dashboard-topbar__brand {
+    font-size: 0.95rem;
+  }
+
+  .dashboard-topbar__identity {
+    display: none;
+  }
+
+  .dashboard-page-content {
+    padding: 1.25rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-sidebar,
+  .dashboard-sidebar__link {
+    transition: none;
+  }
+}

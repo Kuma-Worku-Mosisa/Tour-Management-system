@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <meta name="api-base-url" content="https://mock-api.invalid/deployment/api/v1">
+    <title>Sprint 1 Discovery Browser Tests</title>
+    <link rel="stylesheet" href="../assets/css/tokens.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <link rel="stylesheet" href="../assets/css/pages.css">
+    <script type="module" src="./sprint1-browser.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="brand" href="#home" aria-label="Group 9 Tour Management home">
+          <span class="brand__mark" aria-hidden="true">G9</span>
+          <span>Tour Management</span>
+        </a>
+        <div id="primary-navigation"></div>
+      </div>
+    </header>
+    <main id="main-content" class="page-shell" tabindex="-1">
+      <div id="api-configuration-status" hidden></div>
+      <div id="route-content"></div>
+      <p id="session-status" class="session-status" role="status" aria-live="polite" hidden></p>
+    </main>
+    <footer class="site-footer">
+      <div class="page-shell site-footer__inner">
+        <span>Mocked browser test fixture — no live API requests</span>
+      </div>
+    </footer>
+  </body>
+</html>

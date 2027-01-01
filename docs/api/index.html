@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Group 9 Tour Management REST API v1 developer documentation">
+  <title>Group 9 Tour Management API — v1</title>
+  <style>
+    :root{color-scheme:light;--ink:#17212b;--muted:#526273;--paper:#f5f7fb;--card:#fff;--line:#d8e0e9;--blue:#075e9e;--nav:#10263b;--green:#087443;--amber:#8d5b00;--red:#a32727}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--blue)}
+    header{background:var(--nav);color:#fff;padding:2.25rem max(1rem,calc((100vw - 1180px)/2))}
+    header p{max-width:900px;color:#e0e9f2}
+    h1{margin:0;font-size:clamp(1.8rem,4vw,2.7rem)}
+    h2{margin-top:2.5rem}
+    main{max-width:1180px;margin:auto;padding:1rem}
+    .intro,.panel,.endpoint{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin:1rem 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
+    .pill{display:inline-block;background:#e8eff7;color:#183a57;border-radius:999px;padding:.2rem .65rem;margin:.1rem .25rem .1rem 0;font-size:.88rem}
+    .status{font-weight:700}.implemented{color:var(--green)}.pending{color:var(--red)}.gap{color:var(--amber)}
+    .toolbar{position:sticky;top:0;background:rgba(245,247,251,.97);padding:.75rem 0;z-index:2;border-bottom:1px solid var(--line)}
+    input[type=search]{width:100%;padding:.8rem;border:1px solid #9aaabc;border-radius:8px;font:inherit}
+    nav{display:flex;flex-wrap:wrap;gap:.5rem;padding:.7rem 0}
+    nav a{background:#fff;border:1px solid var(--line);padding:.35rem .7rem;border-radius:6px;text-decoration:none}
+    .method{display:inline-block;min-width:4.2rem;text-align:center;color:white;font-size:.8rem;font-weight:800;padding:.2rem .45rem;border-radius:4px}
+    .GET{background:#087443}.POST{background:#075e9e}.PUT{background:#8d5b00}.DELETE{background:#a32727}
+    code,pre{font-family:Consolas,"Courier New",monospace}
+    code{overflow-wrap:anywhere}pre{overflow:auto;background:#12202c;color:#eef5fb;padding:1rem;border-radius:8px}
+    .route{font-size:1.1rem;font-weight:700;overflow-wrap:anywhere}
+    .group{margin:1.4rem 0}.group>summary{cursor:pointer;font-size:1.35rem;font-weight:750;padding:.5rem}
+    .endpoint h3{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap;margin:.1rem 0 .6rem}
+    .endpoint h3 a{text-decoration:none;color:var(--ink)}
+    .endpoint dl{display:grid;grid-template-columns:minmax(100px,150px) 1fr;gap:.3rem .8rem;margin:.6rem 0}
+    dt{font-weight:700;color:#34485b}dd{margin:0;min-width:0}
+    .copy{float:right;border:1px solid #96a8b7;background:white;padding:.35rem .65rem;border-radius:5px;cursor:pointer}
+    .fine{color:var(--muted);font-size:.92rem}
+    .notice{border-left:4px solid var(--amber);padding:.5rem .8rem;background:#fff8e8}
+    table{border-collapse:collapse;width:100%;display:block;overflow:auto}th,td{border:1px solid var(--line);padding:.55rem;text-align:left;vertical-align:top}
+    footer{padding:2rem 1rem;text-align:center;color:var(--muted)}
+    @media(max-width:600px){main{padding:.65rem}.endpoint dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.5rem}.toolbar{position:static}}
+  </style>
+</head>
+<body>
+<header>
+  <h1>Group 9 Tour Management REST API</h1>
+  <p>Public integration reference · API version v1 · REST · JSON / UTF-8</p>
+  <p>Independent of the Group 9 web frontend. Intended for other university project groups
+    and authorized client applications.</p>
+</header>
+<main>
+  <section class="intro">
+    <h2>1. Introduction and API overview</h2>
+    <p>REST API v1 for authorized university groups and client applications. It uses
+      JSON/UTF-8 and can be consumed independently of the Group 9 web frontend.</p>
+    <h3>2. Base URL and connection requirements</h3>
+    <div class="grid">
+      <div><strong>Base URL</strong><br><code>{BASE_URL}/api/v1</code></div>
+      <div><strong>Local development format</strong><br><code>http://localhost/{LOCAL_API_MOUNT}/api/v1</code></div>
+      <div><strong>Authentication</strong><br><code>Authorization: Bearer {access_token}</code></div>
+      <div><strong>JSON headers</strong><br><code>Content-Type: application/json</code><br><code>Accept: application/json</code></div>
+    </div>
+    <p class="notice">Replace <code>{BASE_URL}</code> with the shared network or deployed server
+      address provided by Group 9, without a trailing slash or <code>/api/v1</code>.
+      Localhost is not reachable from another group's machine. Use HTTPS when deployed.</p>
+    <p>Only <code>GET</code>, <code>POST</code>, <code>PUT</code>, and <code>DELETE</code> are
+      registered API methods. <code>OPTIONS</code> handles preflight. Protected browse routes
+      still require a token. Public routes are registration, login, health, and this page.</p>
+    <p><strong>Roles:</strong> <code>Admin</code>, <code>Manager</code> (tour guide), and
+      <code>Customer</code> (tourist). Owner and assigned-guide restrictions apply to
+      Manager plan/schedule operations.</p>
+    <p>Browser clients require an allowed CORS origin. Confirm deployment origins with
+      Group 9; preflight must allow <code>OPTIONS</code>, API methods, and the
+      <code>Authorization</code> and <code>Content-Type</code> headers where required.
+      Use HTTPS for deployed integrations.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3. Authentication</h2>
+    <ol>
+      <li><code>POST /auth/register</code> creates a Tourist or Guide account (201); it does
+        not sign the user in. Admin self-registration is unavailable.</li>
+      <li><code>POST /auth/login</code> accepts email and password; success returns token,
+        expiry, and public user data. Token lifetime is 60 minutes. Five failed attempts
+        trigger a 15-minute lockout.</li>
+      <li>Send the token in the Authorization header only. Never put it in a URL, public
+        source, or logs.</li>
+      <li><code>POST /auth/logout</code> revokes the presented token.</li>
+    </ol>
+    <p>Use the tourist's own token for booking. The server derives booking ownership and
+      calculates price.</p>
+  </section>
+
+  <section class="toolbar" aria-label="Endpoint search and navigation">
+    <label for="search"><strong>Search endpoints</strong></label>
+    <input id="search" type="search" placeholder="Search path, method, role, or purpose">
+    <nav aria-label="Endpoint groups">
+      <a href="#group-authentication">Authentication</a><a href="#group-users">Users</a><a href="#group-places">Places</a>
+      <a href="#group-plans">Tour plans</a><a href="#group-scheduling">Scheduling</a><a href="#group-guides">Guides</a>
+      <a href="#group-bookings">Bookings</a><a href="#group-participants">Participants</a>
+      <a href="#group-service">Service</a><a href="#gateway">Consumer gateway</a>
+    </nav>
+  </section>
+
+  <div id="endpoint-list" aria-live="polite"></div>
+
+  <section class="panel">
+    <h2>9. Response format and error handling</h2>
+    <pre>{
+  "status": "success",
+  "message": "Places retrieved.",
+  "data": {"items": [], "pagination": {"page": 1, "limit": 20, "total": 0}},
+  "errors": []
+}</pre>
+    <p><code>status</code> is <code>success</code> or <code>error</code>;
+      <code>message</code> is a string; <code>data</code> is endpoint-specific JSON;
+      <code>errors</code> is an array, usually of <code>{field,message}</code> objects.
+      The docs resource itself is HTML. Common statuses: 200, 201, 400, 401, 403, 404,
+      409, 500; wrong method may return 405.</p>
+    <details>
+      <summary>Common error example</summary>
+      <pre>{
+  "status": "error",
+  "message": "Insufficient schedule capacity.",
+  "data": [],
+  "errors": [{"field": "body", "message": "Insufficient schedule capacity."}]
+}</pre>
+      <p>Messages and error fields vary by route. Check both the HTTP status and response
+        <code>status</code>; server errors should not expose diagnostic details.</p>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>10. Integration examples</h2>
+    <p>Replace <code>{BASE_URL}</code>, <code>{TOURIST_EMAIL}</code>, and
+      <code>{TOURIST_PASSWORD}</code> with supplied values. This Bash example checks the
+      HTTP status and JSON response status; it requires <code>jq</code>.</p>
+    <pre><code>set -euo pipefail
+API_BASE="{BASE_URL}/api/v1"
+response=$(curl --silent --show-error --write-out $'\n%{http_code}' \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json" \
+  -d '{"email":"{TOURIST_EMAIL}","password":"{TOURIST_PASSWORD}"}' \
+  "$API_BASE/auth/login")
+http_status=${response##*$'\n'}
+body=${response%$'\n'*}
+test "$http_status" = "200" || { echo "HTTP $http_status"; exit 1; }
+printf '%s' "$body" | jq -e '.status == "success"' &gt;/dev/null</code></pre>
+    <p>Use the token in <code>data.token</code> as a bearer token for protected endpoints.
+      The accompanying Markdown guide includes Fetch and PHP cURL examples.</p>
+    <details>
+      <summary>JavaScript Fetch: protected request and status handling</summary>
+      <pre><code>const response = await fetch("{BASE_URL}/api/v1/places?keyword=harbor&amp;page=1&amp;limit=20", {
+  headers: { "Authorization": `Bearer ${accessToken}`, "Accept": "application/json" }
+});
+const result = await response.json();
+if (response.status === 401) throw new Error("Sign in again");
+if (response.status === 403) throw new Error("Role is not allowed");
+if (response.status === 409) throw new Error(`Conflict: ${result.message}`);
+if (!response.ok || result.status !== "success") throw new Error(result.message);
+const places = result.data.items;</code></pre>
+    </details>
+    <details>
+      <summary>PHP cURL: protected request</summary>
+      <pre><code>$handle = curl_init('{BASE_URL}/api/v1/places?keyword=harbor&amp;page=1&amp;limit=20');
+curl_setopt_array($handle, [
+  CURLOPT_RETURNTRANSFER =&gt; true,
+  CURLOPT_HTTPHEADER =&gt; ['Accept: application/json', 'Authorization: Bearer ' . $token],
+]);
+$body = curl_exec($handle);
+if ($body === false) throw new RuntimeException(curl_error($handle));
+$status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+curl_close($handle);
+$result = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
+if (in_array($status, [401, 403, 409], true)) throw new RuntimeException($result['message']);
+if ($status &lt; 200 || $status &gt;= 300 || ($result['status'] ?? null) !== 'success')
+  throw new RuntimeException('API request failed: HTTP ' . $status);
+$places = $result['data']['items'];</code></pre>
+    </details>
+  </section>
+  <section class="panel" id="gateway">
+    <h2>11. External consumer gateway availability</h2>
+    <p class="status pending">External hotel, restaurant, taxi, and tour gateway operations
+      are not implemented.</p>
+    <p>No external search, reservation, ordering, booking, or booking-history services are
+      available in the published API. Do not integrate against assumed gateway paths.
+      Contracts must be agreed with participating groups before any future gateway can be
+      used.</p>
+  </section>
+
+  <section class="panel">
+    <h2>12. Known integration limitations</h2>
+    <p>Pagination (<code>page</code> default 1, <code>limit</code> default 20, maximum 100)
+      is available on <code>GET /places</code>, <code>GET /tour-plans</code>,
+      <code>GET /bookings</code>, and <code>GET /schedules/{id}/participants</code>.
+      Metadata is <code>{page,limit,total}</code>.</p>
+    <p class="notice"><code>GET /users</code>,
+      <code>GET /tour-plans/{id}/schedules</code>, and
+      <code>GET /guides/me/schedules</code> are not paginated.</p>
+    <ul>
+      <li>After cancelling and rebooking the same schedule, cancelling the new booking can
+        fail with <code>409</code>.</li>
+      <li>Updating profile fields and a password together can produce a partial update;
+        send these changes separately.</li>
+      <li>Schedule date/time interpretation depends on deployment timezone configuration.</li>
+      <li>Departure date filters expect <code>YYYY-MM-DD</code>; invalid values may not be
+        rejected consistently.</li>
+      <li>Group 9 must confirm the shared deployment URL and allowed browser CORS origins.
+        The localhost address above is for local development only.</li>
+    </ul>
+    <p>These are integration constraints; this documentation is not a production-readiness
+      certification.</p>
+  </section>
+</main>
+<footer>Group 9 · API v1 · Confirm the shared deployment URL and CORS configuration with the API provider.</footer>
+<script>
+  const endpoints = [
+    ["authentication","POST","/auth/register","Public","Creates a Tourist or Guide account; no token is returned. 201 data.user.","{\"account_type\":\"tourist\",\"full_name\":\"{FULL_NAME}\",\"email\":\"{EMAIL}\",\"password\":\"{PASSWORD}\",\"phone\":\"{PHONE}\",\"country\":\"{COUNTRY}\"}"],
+    ["authentication","POST","/auth/login","Public","Email/password login. 200 data.token, expires_at, and user; token expires in 60 minutes.","{\"email\":\"{EMAIL}\",\"password\":\"{PASSWORD}\"}"],
+    ["authentication","POST","/auth/logout","Any authenticated role","Revokes the presented token. 200 data: [].","{}"],
+    ["users","GET","/users/me","Any authenticated role","No parameters. Own profile; Manager profile includes guide_profile.",""],
+    ["users","PUT","/users/me","Any authenticated role","Partial update of full_name, phone, country, password, and Manager professional fields. Email is immutable.","{\"full_name\":\"{FULL_NAME}\",\"phone\":\"{PHONE}\",\"country\":\"{COUNTRY}\"}"],
+    ["users","GET","/users","Admin","Optional search and role filters; not paginated.",""],
+    ["users","PUT","/users/{id}","Admin","Positive user ID; body requires role and/or status. 200 data.user.","{\"status\":\"Deactivated\"}"],
+    ["places","GET","/places","Any authenticated role","Filters and pagination: page default 1, limit default 20, maximum 100.",""],
+    ["places","GET","/places/{id}","Any authenticated role","Positive place ID. 200 data.place.",""],
+    ["places","POST","/places","Admin","Requires name, country, city, and category; optional descriptions and image_url. 201 data.place.","{\"name\":\"{PLACE_NAME}\",\"country\":\"{COUNTRY}\",\"city\":\"{CITY}\",\"category\":\"{CATEGORY}\"}"],
+    ["places","PUT","/places/{id}","Admin","Partial update of place fields. 200 data.place.","{\"short_description\":\"{SHORT_DESCRIPTION}\"}"],
+    ["places","DELETE","/places/{id}","Admin","409 if a tour plan uses the place; otherwise 200 data: [].",""],
+    ["places","POST","/places/images","Admin","Multipart field image; JPG/JPEG, PNG, WEBP, or GIF; maximum 5 MiB. 201 data.image_url.","Form field: image file"],
+    ["plans","POST","/tour-plans","Admin or Manager","Requires title, duration_days, price, currency, max_participants, status, and non-empty places or place_ids. Owner comes from token.","{\"title\":\"{TITLE}\",\"duration_days\":2,\"price\":120.00,\"currency\":\"USD\",\"max_participants\":12,\"status\":\"Draft\",\"place_ids\":[1,2]}"],
+    ["plans","GET","/tour-plans","Any authenticated role","Filters and pagination. Customer sees Published plans; Manager sees own plans; Admin sees all.",""],
+    ["plans","GET","/tour-plans/{id}","Any authenticated role","Customer Published-only; Manager own-only; Admin any. Includes places and schedules.",""],
+    ["plans","PUT","/tour-plans/{id}","Admin or owning Manager","Partial update; places/place_ids may replace the itinerary. 200 data.tour_plan.","{\"status\":\"Published\"}"],
+    ["plans","DELETE","/tour-plans/{id}","Admin or owning Manager","409 when future confirmed bookings or related records prevent deletion.",""],
+    ["scheduling","POST","/tour-plans/{id}/schedules","Admin or owning Manager","Requires start_datetime, end_datetime, meeting_point; optional total_seats and guide_id. 201 data.schedule.","{\"start_datetime\":\"2030-05-10 09:00:00\",\"end_datetime\":\"2030-05-10 17:00:00\",\"meeting_point\":\"{MEETING_POINT}\",\"total_seats\":12}"],
+    ["scheduling","GET","/tour-plans/{id}/schedules","Any authenticated role","No pagination. Returns future Scheduled entries, ordered by start time.",""],
+    ["scheduling","PUT","/schedules/{id}","Admin or owning Manager","Partial update; start and end times must be supplied together. Capacity/overlap conflict returns 409.","{\"meeting_point\":\"{MEETING_POINT}\"}"],
+    ["scheduling","DELETE","/schedules/{id}","Admin or owning Manager","Cancels schedule and its confirmed bookings. 200 data.schedule.",""],
+    ["guides","PUT","/schedules/{id}/guide","Admin","Requires guide_id of an active Manager; schedule overlap returns 409.","{\"guide_id\":42}"],
+    ["guides","GET","/guides/me/schedules","Manager","Assigned schedules, ordered by start time; not paginated.",""],
+    ["guides","GET","/guides/{id}","Any authenticated role","Profile fields: name, languages, experience, specialization, biography. Token required.",""],
+    ["bookings","POST","/bookings","Customer","Requires schedule_id, participant_count, participant_names, contact_phone. API derives owner and price.","{\"schedule_id\":42,\"participant_count\":2,\"participant_names\":[\"{PARTICIPANT_1}\",\"{PARTICIPANT_2}\"],\"contact_phone\":\"{CONTACT_PHONE}\"}"],
+    ["bookings","GET","/bookings","Customer","Own bookings only; page/limit pagination, maximum 100.",""],
+    ["bookings","GET","/bookings/{id}","Customer","Own booking only; another customer's booking returns 404.",""],
+    ["bookings","PUT","/bookings/{id}/cancel","Customer","Own Confirmed booking; departure must be at least 24 hours away.","{}"],
+    ["participants","GET","/schedules/{id}/participants","Admin or authorized Manager","Paginated Confirmed/Cancelled booking history and seat summary.",""],
+    ["service","GET","/health","Public","200 JSON envelope with API version and service/database availability fields.",""],
+    ["service","GET","/docs","Public","This searchable HTML documentation page; no authentication required.",""]
+  ];
+  const responseData = {
+    "POST /auth/register": "{ \"user\": { \"id\": 1, \"full_name\": \"{FULL_NAME}\", \"email\": \"{EMAIL}\", \"phone\": \"{PHONE}\", \"country\": \"{COUNTRY}\", \"role\": \"Customer\", \"status\": \"Active\" } }",
+    "POST /auth/login": "{ \"token\": \"{ACCESS_TOKEN}\", \"expires_at\": \"{EXPIRY_DATETIME}\", \"user\": { \"id\": 1, \"full_name\": \"{FULL_NAME}\", \"email\": \"{EMAIL}\", \"role\": \"Customer\", \"status\": \"Active\" } }",
+    "POST /auth/logout": "[]",
+    "GET /users/me": "{ \"user\": { \"id\": 1, \"full_name\": \"{FULL_NAME}\", \"email\": \"{EMAIL}\", \"role\": \"Customer\", \"status\": \"Active\" } }",
+    "PUT /users/me": "{ \"user\": { \"id\": 1, \"full_name\": \"{FULL_NAME}\", \"email\": \"{EMAIL}\", \"role\": \"Customer\", \"status\": \"Active\" } }",
+    "GET /users": "{ \"users\": [] }",
+    "PUT /users/{id}": "{ \"user\": { \"id\": 1, \"role\": \"Customer\", \"status\": \"Deactivated\" } }",
+    "GET /places": "{ \"items\": [], \"pagination\": { \"page\": 1, \"limit\": 20, \"total\": 0 } }",
+    "GET /places/{id}": "{ \"place\": {} }",
+    "POST /places": "{ \"place\": {} }",
+    "PUT /places/{id}": "{ \"place\": {} }",
+    "DELETE /places/{id}": "[]",
+    "POST /places/images": "{ \"image_url\": \"{IMAGE_URL}\" }",
+    "POST /tour-plans": "{ \"tour_plan\": {} }",
+    "GET /tour-plans": "{ \"items\": [], \"pagination\": { \"page\": 1, \"limit\": 20, \"total\": 0 } }",
+    "GET /tour-plans/{id}": "{ \"tour_plan\": {} }",
+    "PUT /tour-plans/{id}": "{ \"tour_plan\": {} }",
+    "DELETE /tour-plans/{id}": "[]",
+    "POST /tour-plans/{id}/schedules": "{ \"schedule\": {} }",
+    "GET /tour-plans/{id}/schedules": "{ \"schedules\": [] }",
+    "PUT /schedules/{id}": "{ \"schedule\": {} }",
+    "DELETE /schedules/{id}": "{ \"schedule\": {} }",
+    "PUT /schedules/{id}/guide": "{ \"schedule\": {} }",
+    "GET /guides/me/schedules": "{ \"schedules\": [] }",
+    "GET /guides/{id}": "{ \"guide\": { \"name\": \"{GUIDE_NAME}\", \"languages\": \"{LANGUAGES}\", \"experience\": 0, \"specialization\": \"{SPECIALIZATION}\", \"biography\": \"{BIOGRAPHY}\" } }",
+    "POST /bookings": "{ \"booking\": { \"id\": 1, \"booking_reference\": \"{BOOKING_REFERENCE}\", \"schedule_id\": 42, \"customer_id\": 1, \"participant_count\": 2, \"participant_names\": [\"{PARTICIPANT_1}\", \"{PARTICIPANT_2}\"], \"contact_phone\": \"{CONTACT_PHONE}\", \"total_price\": \"240.00\", \"currency\": \"USD\", \"status\": \"Confirmed\", \"created_at\": \"{DATETIME}\", \"updated_at\": \"{DATETIME}\", \"start_datetime\": \"2030-05-10 09:00:00\", \"end_datetime\": \"2030-05-10 17:00:00\", \"meeting_point\": \"{MEETING_POINT}\", \"schedule_status\": \"Scheduled\", \"tour_plan_title\": \"{TOUR_PLAN_TITLE}\" } }",
+    "GET /bookings": "{ \"items\": [], \"pagination\": { \"page\": 1, \"limit\": 20, \"total\": 0 } }",
+    "GET /bookings/{id}": "{ \"booking\": {} }",
+    "PUT /bookings/{id}/cancel": "{ \"booking\": {} }",
+    "GET /schedules/{id}/participants": "{ \"schedule\": { \"id\": 42, \"status\": \"Scheduled\", \"total_seats\": 12, \"total_confirmed_participants\": 0, \"remaining_seats\": 12 }, \"participants\": [], \"pagination\": { \"page\": 1, \"limit\": 20, \"total\": 0 } }",
+    "GET /health": "{ \"php_version\": \"{RUNTIME_VERSION}\", \"api_version\": \"v1\", \"database\": { \"configured\": true, \"available\": true, \"message\": \"{STATUS_MESSAGE}\" } }"
+  };
+  const groupNames = {authentication:"3. Authentication endpoints",users:"4. User management",places:"5. Places",plans:"6. Tour plans",scheduling:"7. Scheduling",guides:"7. Guide management",bookings:"8. Bookings",participants:"8. Participants",service:"Service and documentation"};
+  const list = document.getElementById("endpoint-list");
+  function render() {
+    list.replaceChildren();
+    const query = document.getElementById("search").value.trim().toLowerCase();
+    for (const [group, method, path, roles, purpose, sample] of endpoints) {
+      const haystack = [method,path,roles,purpose].join(" ").toLowerCase();
+      if (query && !haystack.includes(query)) continue;
+      let section = document.getElementById("group-" + group);
+      if (!section) {
+        section = document.createElement("details");
+        section.className = "group";
+        section.id = "group-" + group;
+        section.open = query !== "";
+        const summary = document.createElement("summary");
+        summary.textContent = groupNames[group];
+        section.append(summary);
+        list.append(section);
+      }
+      const article = document.createElement("article");
+      article.className = "endpoint";
+      const heading = document.createElement("h3");
+      const badge = document.createElement("span");
+      badge.className = "method " + method;
+      badge.textContent = method;
+      const pathNode = document.createElement("code");
+      pathNode.className = "route";
+      pathNode.textContent = path;
+      heading.append(badge, pathNode);
+      const purposeNode = document.createElement("p");
+      purposeNode.textContent = purpose;
+      const meta = document.createElement("p");
+      meta.innerHTML = '<span class="pill">Access: </span>';
+      const access = document.createElement("strong");
+      access.textContent = roles;
+      meta.append(access);
+      article.append(heading, purposeNode, meta);
+      const response = document.createElement("p");
+      const statusCode = method === "POST" && path !== "/auth/login" && path !== "/auth/logout" ? 201 : 200;
+      response.textContent = path === "/docs"
+        ? "Success: HTTP 200; HTML documentation resource."
+        : `Success: HTTP ${statusCode}; data = ${responseData[method + " " + path] || "{}"}`;
+      article.append(response);
+      const errors = document.createElement("p");
+      errors.className = "fine";
+      errors.textContent = "Depending on the operation: HTTP 400 validation, 401 authentication, 403 authorization, 404 not found, 409 conflict, or 500 unexpected server error.";
+      article.append(errors);
+      if (sample) {
+        const pre = document.createElement("pre");
+        pre.textContent = sample;
+        const button = document.createElement("button");
+        button.className = "copy";
+        button.type = "button";
+        button.textContent = "Copy JSON";
+        button.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(sample);
+          button.textContent = "Copied";
+          setTimeout(() => { button.textContent = "Copy JSON"; }, 1200);
+        });
+        article.append(button, pre);
+      }
+      section.append(article);
+    }
+  }
+  document.getElementById("search").addEventListener("input", render);
+  document.querySelectorAll('nav a[href^="#group-"]').forEach(link => {
+    link.addEventListener("click", () => {
+      const group = document.getElementById(link.getAttribute("href").slice(1));
+      if (group) group.open = true;
+    });
+  });
+  render();
+</script>
+</body>
+</html>
+
